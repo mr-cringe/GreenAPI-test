@@ -1,0 +1,92 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenAPI test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* --- Left Column Styling (Inputs and Buttons) --- */
+        .input-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            width: 250px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* --- Right Panel Styling (Response Box) --- */
+        .response-panel {
+            flex-grow: 1;
+            max-width: 400px;
+            min-height: 600px;
+        }
+
+        .response-content {
+            border-top: 2px solid #ddd;
+        }
+
+        .read-only-box {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #333;
+            margin-top: 10px;
+            background-color: #fafafa;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="input-controls">
+        <form method="post">
+        <div class="control-group">
+            <label for="idInstance">idInstance:</label>
+            <input type="text" name="idInstance" class="input-field" value="<%=idInstance%>" placeholder="idInstance">
+            <label for="apiTokenInstance">apiTokenInstance:</label>
+            <input type="text" name="apiTokenInstance" class="input-field" value="<%=apiTokenInstance%>" placeholder="apiTokenInstance">
+            <p></p>
+            <input type="submit" value="getSettings" class="action-button" formaction="/getSettings">
+            <input type="submit" value="getStateInstance" class="action-button" formaction="/getStateInstance">
+            <p></p>
+            <label for="phoneNumberForMessage">Send message to:</label>
+            <input type="text" name="phoneNumberForMessage" class="input-field" value="<%=phoneNumberForMessage%>" placeholder="7 XXX XXXXXXX">
+            <input type="text" name="messageText" height=40 class="input-field" placeholder="Message">
+            <input type="submit" value="sendMessage" class="action-button" formaction="/sendMessage">
+            <p></p>
+            <label for="phoneNumberForFile">Send file to:</label>
+            <input type="text" name="phoneNumberForFile" class="input-field" value="<%=phoneNumberForFile%>" placeholder="7 XXX XXXXXXX">
+            <input type="text" name="fileUrl" height=40 class="input-field" placeholder="File URL">
+            <input type="submit" value="sendFileByUrl" class="action-button" formaction="/sendFileByUrl">
+        </div>
+        </form>
+    </div>
+
+    <div class="response-panel">
+        <div class="response-header">
+            <p>Response:</p>
+        </div>
+        <div class="response-content">
+            <div class="read-only-box">
+                <pre id="json"><%=data%></pre>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

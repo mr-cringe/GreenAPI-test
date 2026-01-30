@@ -1,0 +1,155 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenAPI test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+            padding: 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* --- Left Column Styling (Inputs and Buttons) --- */
+        .input-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 250px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Styling to mimic the rough/hand-drawn aesthetic for input/button borders */
+        .input-field,
+        .action-button {
+            padding: 8px 10px;
+            border: 2px solid #333;
+            /* Dark border to mimic the hand-drawn line */
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #fff;
+            box-shadow: 1px 1px 0 0 rgba(0, 0, 0, 0.1);
+            /* Slight shadow for depth */
+            transition: all 0.15s ease;
+            color: #111;
+        }
+
+        .input-field {
+            /* For the two "INPUT" fields */
+        }
+
+        .action-button {
+            /* For the two "BUTTON" fields */
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .action-button:hover {
+            background-color: #eee;
+        }
+
+
+        /* --- Right Panel Styling (Response Box) --- */
+        .response-panel {
+            flex-grow: 1;
+            max-width: 600px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            /* A slightly softer border for the main box */
+            border-radius: 6px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .response-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .response-header::before {
+            content: '1.';
+            margin-right: 5px;
+            color: #555;
+        }
+
+        .response-content {
+            border-top: 2px solid #ddd;
+            /* Line separating header from content */
+            padding-top: 10px;
+        }
+
+        .read-only-box {
+            /* The large white box representing the read-only text area */
+            width: 100%;
+            min-height: 250px;
+            border: 2px solid #333;
+            /* Strong border matching the hand-drawn feel */
+            padding: 15px;
+            margin-top: 10px;
+            background-color: #fafafa;
+            overflow-y: auto;
+        }
+
+        .read-only-box p {
+            margin: 0 0 8px 0;
+            color: #444;
+        }
+
+        /* Style for the text inside the box to appear hand-written-like */
+        .handwritten-text {
+            font-family: 'Caveat', cursive, sans-serif;
+            /* Using a common available cursive font, adjust if needed */
+            font-size: 16px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="input-controls">
+        <div class="control-group">
+            <input type="text" class="input-field" placeholder="idInstance">
+            <input type="text" class="input-field" placeholder="ApiTokenInstance">
+        </div>
+        <p></p>
+        <div class="control-group">
+            <button class="action-button">getSettings</button>
+            <button class="action-button">getStateInstance</button>
+        </div>
+        <p></p>
+        <div class="control-group">
+            <input type="text" class="input-field" placeholder="Message">
+            <button class="action-button">sendMessage</button>
+        </div>
+    </div>
+
+    <div class="response-panel">
+        <div class="response-header">
+            <span>Response:</span>
+        </div>
+        <div class="response-content">
+            <div class="read-only-box">
+                <p class="handwritten-text">Read only</p>
+                <p class="handwritten-text">Text box</p>
+                <!-- Content for the area below 'Text box' is empty as per drawing -->
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
