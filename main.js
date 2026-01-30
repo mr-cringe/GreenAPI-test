@@ -5,7 +5,6 @@ import https from 'https'
 import bodyParser from 'body-parser';
 import { hostname } from 'os';
 
-// const baseUrl = 'https://1103.api.green-api.com/waInstance1103497750/getSettings/80933cee36fa491c9bc4261b1cfec76fc03ef714d54a4cb7aa';
 const hostName = '1103.api.green-api.com';
 const uriPreffix = 'waInstance';
 const baseUrl = `https://${hostName}/${uriPreffix}`;
